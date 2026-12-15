@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#edf2e9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="柔的空间">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>柔的空间</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f1;--paper:#fffefa;--ink:#354438;--muted:#7b887b;--green:#71866e;--pale:#e8eee4;--line:#e5e9df;--danger:#a45d55}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1180px;min-height:100vh;margin:auto;background:var(--paper);display:grid;grid-template-columns:248px minmax(0,1fr);box-shadow:0 8px 35px #283b2810}
+.sidebar{background:#edf2e9;border-right:1px solid var(--line);padding:28px 16px;display:flex;flex-direction:column}
+.brand{padding:4px 12px 25px}.brand .en{font-size:10px;letter-spacing:2.8px;color:var(--muted)}.brand h1{font:500 27px/1.25 Georgia,"Songti SC",serif;margin:9px 0 5px}.brand p{font-size:12px;color:var(--muted);margin:0}
+.nav{display:grid;gap:5px}.nav button,.side-action{border:0;background:transparent;color:#5e6d5d;text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:11px}.nav button:hover,.nav button.active,.side-action:hover{background:#dce7d9;color:#354b36}.nav button.pinned{background:#dce7d9;color:#354b36;font-weight:650}.nav .ico{width:22px;text-align:center;font-size:17px}.pin{margin-left:auto;font-size:10px;color:#70836b}
+.side-bottom{margin-top:auto;padding-top:22px}.side-action{width:100%;font-size:13px}.quote{margin:17px 8px 0;padding:14px;border-radius:13px;background:#e3eadf;color:#71806d;font:italic 13px/1.7 Georgia,serif}
+main{padding:34px clamp(18px,4vw,54px);min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green)}h2{font:500 28px/1.3 Georgia,"Songti SC",serif;margin:5px 0}.date{font-size:12px;color:var(--muted)}.primary{border:0;background:var(--green);color:white;padding:10px 17px;border-radius:25px;box-shadow:0 4px 12px #71866e30}.primary:hover{background:#5d735b}.hero{border-radius:18px;padding:23px 25px;margin-bottom:22px;background:linear-gradient(115deg,#eaf0e6,#f3f2e9)}.hero h3{font:500 21px Georgia,serif;margin:0 0 7px}.hero p{font-size:13px;color:#728071;margin:0;max-width:600px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 24px}.stat{border:1px solid var(--line);border-radius:13px;padding:13px 15px}.stat b{display:block;font:24px Georgia,serif}.stat span{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:9px;margin:16px 0}.search,.filter{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 12px;color:var(--ink);outline:none}.search{flex:1;min-width:0}.search:focus,input:focus,textarea:focus,select:focus{border-color:#9caf96;box-shadow:0 0 0 3px #dfe8dc80}.filter{max-width:145px}
+.entries{display:grid;gap:11px}.entry{border:1px solid var(--line);border-radius:14px;padding:15px 17px;background:#fffefa}.entrytop{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag{font-size:11px;padding:4px 9px;background:#edf2e9;color:#637a60;border-radius:20px}.entry time{font-size:11px;color:#9aa397}.entry h4{margin:8px 0 4px;font-size:15px}.entry p{margin:0;color:#657164;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.actions{display:flex;gap:14px;margin-top:11px}.actions button{padding:0;border:0;background:none;color:#7d897a;font-size:11px}.actions button.delete{color:var(--danger)}
+.empty{padding:35px 15px;text-align:center;border:1px dashed #d8dfd4;border-radius:14px;color:var(--muted)}.empty .leaf{font-size:27px}.empty p{font-size:12px;margin:5px 0 0}
+.growthgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.growthcard{border:1px solid var(--line);border-radius:13px;padding:15px}.growthcard .emoji{font-size:20px}.growthcard b{display:block;margin:5px 0 2px}.growthcard small{color:var(--muted);font-size:11px}
+.panel{display:none}.panel.active{display:block}.footer{text-align:center;color:#9aa397;font-size:11px;margin:30px 0 10px}
+.modal{position:fixed;inset:0;background:#24312666;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.open{display:flex}.dialog{width:min(560px,100%);background:#fffefa;border-radius:18px;padding:22px;box-shadow:0 18px 55px #17241735;max-height:90vh;overflow:auto}.dialog h3{font:500 22px Georgia,serif;margin:0 0 14px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink);outline:none}.field textarea{min-height:145px;resize:vertical}.dialogactions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.secondary,.save{padding:9px 15px;border-radius:10px}.secondary{border:1px solid var(--line);background:white;color:#647163}.save{border:0;background:var(--green);color:white}
+.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#354438;color:white;padding:10px 15px;border-radius:20px;font-size:12px;display:none;z-index:20}
+@media(max-width:760px){.shell{display:block}.sidebar{padding:13px 12px 10px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 6px 10px}.brand h1{font-size:22px;margin:4px 0}.brand p{display:none}.nav{display:flex;overflow-x:auto;gap:4px}.nav button{white-space:nowrap;padding:8px 10px;font-size:12px;flex-shrink:0}.nav .ico{width:auto}.pin{font-size:9px}.side-bottom{display:flex;gap:4px;padding-top:7px}.side-action{width:auto;padding:6px 9px;font-size:11px}.quote{display:none}main{padding:22px 15px}.top h2{font-size:23px}.hero{padding:19px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:20px}.growthgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="en">MY SPACE · MY GROWTH</div><h1>柔的空间 ✳</h1><p>把灵感、思考与成长，慢慢收藏起来。</p></div>
+ <nav class="nav" id="nav">
+  <button class="pinned" data-page="提升"><span class="ico">↗</span>提升<span class="pin">置顶</span></button>
+  <button class="active" data-page="首页"><span class="ico">⌂</span>首页</button>
+  <button data-page="灵感"><span class="ico">✧</span>灵感</button>
+  <button data-page="思考"><span class="ico">◌</span>思考</button>
+  <button data-page="随笔"><span class="ico">✎</span>随笔</button>
+  <button data-page="收藏"><span class="ico">⌑</span>收藏</button>
+ </nav>
+ <div class="side-bottom">
+  <button class="side-action" id="exportBtn">⇩ 导出备份</button>
+  <button class="side-action" id="importBtn">⇧ 导入备份</button>
+  <input id="importFile" type="file" accept=".json,application/json" hidden>
+  <div class="quote">“慢慢来，允许自己在生长的途中。”</div>
+ </div>
+</aside>
+<main>
+ <header class="top"><div><div class="eyebrow">A QUIET CORNER FOR YOUR THOUGHTS</div><h2 id="pageTitle">给想法一个栖身之处</h2><div class="date" id="today"></div></div><button class="primary" id="addBtn">＋ 写一条</button></header>
+ <section class="panel active" id="首页">
+  <div class="hero"><h3>愿你一直保有好奇心。 🌿</h3><p>不需要完美的句子，也不需要完整的计划。只要是真实的想法，都值得被好好放下。</p></div>
+  <div class="stats"><div class="stat"><b id="totalCount">0</b><span>收藏的片段</span></div><div class="stat"><b id="growthCount">0</b><span>成长记录</span></div><div class="stat"><b id="weekCount">0</b><span>近七天新增</span></div></div>
+  <div class="toolbar"><input class="search" id="homeSearch" placeholder="搜索标题或内容…"><select class="filter" id="homeFilter"><option value="全部">全部分类</option><option>灵感</option><option>思考</option><option>随笔</option><option>提升</option><option>收藏</option></select></div>
+  <div class="entries" id="homeEntries"></div>
+ </section>
+ <section class="panel" id="提升">
+  <div class="hero"><h3>一点一点，成为自己。 🌱</h3><p>成长不是赶路，而是持续向前。学习、思考、新尝试和写给未来的自己，都可以放在这里。</p></div>
+  <div class="growthgrid">
+   <div class="growthcard"><span class="emoji">📚</span><b>学习提升</b><small>语言、知识与专业能力</small></div>
+   <div class="growthcard"><span class="emoji">🌿</span><b>自我成长</b><small>认知、思维与生活习惯</small></div>
+   <div class="growthcard"><span class="emoji">🧭</span><b>新的尝试</b><small>想培养的技能与挑战</small></div>
+   <div class="growthcard"><span class="emoji">✉️</span><b>写给未来</b><small>目标、期待与寄语</small></div>
+  </div>
+  <div class="toolbar"><input class="search" id="growthSearch" placeholder="搜索成长记录…"><select class="filter" id="growthFilter"><option value="全部">全部成长分类</option><option>学习提升</option><option>自我成长</option><option>新的尝试</option><option>写给未来</option></select></div>
+  <div class="entries" id="growthEntries"></div>
+ </section>
+ <section class="panel" id="分类">
+  <div class="hero"><h3 id="categoryHeading">灵感收集处</h3><p id="categoryDescription"></p></div>
+  <div class="toolbar"><input class="search" id="categorySearch" placeholder="在这个分区里搜索…"></div>
+  <div class="entries" id="categoryEntries"></div>
+ </section>
+ <section class="panel" id="收藏">
+  <div class="hero"><h3>值得留下来的东西。 ✨</h3><p>喜欢的句子、书摘、电影台词，或任何想再次遇见的内容。</p></div>
+  <div class="toolbar"><input class="search" id="savedSearch" placeholder="搜索收藏…"></div><div class="entries" id="savedEntries"></div>
+ </section>
+ <div class="footer">柔的空间 · 记录属于自己的每一点微光。建议定期导出备份。</div>
+</main>
+</div>
+<div class="modal" id="modal"><div class="dialog">
+ <h3 id="modalHeading">写下一点什么</h3>
+ <div class="field"><label for="noteTitle">标题（可选）</label><input id="noteTitle" placeholder="给这段记录一个名字"></div>
+ <div class="field"><label for="noteType">放进哪个分区？</label><select id="noteType">
+  <option value="灵感">灵感</option><option value="思考">思考</option><option value="随笔">随笔</option>
+  <optgroup label="提升"><option value="学习提升">学习提升</option><option value="自我成长">自我成长</option><option value="新的尝试">新的尝试</option><option value="写给未来">写给未来</option></optgroup>
+  <option value="收藏">收藏</option>
+ </select></div>
+ <div class="field"><label for="noteBody">内容</label><textarea id="noteBody" placeholder="想到什么就写什么……"></textarea></div>
+ <div class="dialogactions"><button class="secondary" id="cancelBtn">取消</button><button class="save" id="saveBtn">保存记录</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+'use strict';
+const STORE='rou-space-notes-v3';
+const $=id=>document.getElementById(id);
+let notes=[],editingId=null,currentPage='首页';
+const validTypes=['灵感','思考','随笔','学习提升','自我成长','新的尝试','写给未来','收藏'];
+const pageTitles={'首页':'给想法一个栖身之处','提升':'一点一点，成为自己','灵感':'灵感收集处','思考':'思考的角落','随笔':'随手写下','收藏':'值得珍藏的片段'};
+const descriptions={'灵感':'收集突然闪现的创意与念头。','思考':'把对生活、世界和自己的思考慢慢写下来。','随笔':'不必有主题，写下此刻想说的话。'};
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2300)}
+function load(){try{const x=JSON.parse(localStorage.getItem(STORE)||'[]');if(Array.isArray(x))notes=x.filter(n=>n&&typeof n.body==='string'&&validTypes.includes(n.type));}catch(e){notes=[]}}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(notes));render();toast('已保存到这个浏览器');}catch(e){toast('保存失败：请检查设备存储空间');}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateText(ts){return new Date(ts).toLocaleDateString('zh-CN',{year:'numeric',month:'short',day:'numeric'})}
+function card(n){return `<article class="entry"><div class="entrytop"><span class="tag">${esc(n.type)}</span><time>${dateText(n.created)}</time></div><h4>${esc(n.title||'未命名记录')}</h4><p>${esc(n.body)}</p><div class="actions"><button data-edit="${esc(n.id)}">编辑</button><button class="delete" data-delete="${esc(n.id)}">删除</button></div></article>`}
+function showList(id,arr){$(id).innerHTML=arr.length?arr.map(card).join(''):'<div class="empty"><div class="leaf">🌱</div><strong>这里还很安静</strong><p>写下第一条记录，让这个角落慢慢丰富起来。</p></div>'}
+function hasText(n,q){return !q||(n.title+' '+n.body).toLowerCase().includes(q.toLowerCase())}
+function isGrowth(type){return ['学习提升','自我成长','新的尝试','写给未来'].includes(type)}
+function render(){
+ notes.sort((a,b)=>b.created-a.created);
+ $('totalCount').textContent=notes.length;
+ $('growthCount').textContent=notes.filter(n=>isGrowth(n.type)).length;
+ $('weekCount').textContent=notes.filter(n=>Date.now()-n.created<7*86400000).length;
+ const f=$('homeFilter').value,q=$('homeSearch').value;
+ showList('homeEntries',notes.filter(n=>(f==='全部'||n.type===f)&&hasText(n,q)));
+ const gf=$('growthFilter').value,gq=$('growthSearch').value;
+ showList('growthEntries',notes.filter(n=>isGrowth(n.type)&&(gf==='全部'||n.type===gf)&&hasText(n,gq)));
+ showList('savedEntries',notes.filter(n=>n.type==='收藏'&&hasText(n,$('savedSearch').value)));
+ if(['灵感','思考','随笔'].includes(currentPage))showList('categoryEntries',notes.filter(n=>n.type===currentPage&&hasText(n,$('categorySearch').value)));
+}
+function go(page){
+ currentPage=page;
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ if(page==='首页'||page==='提升'||page==='收藏')$(page).classList.add('active');
+ else{$('分类').classList.add('active');$('categoryHeading').textContent=pageTitles[page];$('categoryDescription').textContent=descriptions[page];}
+ $('pageTitle').textContent=pageTitles[page]||page;
+ render();
+}
+function openEditor(type='灵感',note=null){
+ editingId=note?note.id:null;
+ $('modalHeading').textContent=note?'编辑记录':'写下一点什么';
+ $('noteTitle').value=note?.title||'';
+ $('noteType').value=note?.type||type;
+ $('noteBody').value=note?.body||'';
+ $('modal').classList.add('open');
+ setTimeout(()=>$('noteBody').focus(),40);
+}
+function closeEditor(){$('modal').classList.remove('open');editingId=null}
+function save(){
+ const body=$('noteBody').value.trim();
+ if(!body){toast('先写一点内容吧');$('noteBody').focus();return}
+ const type=$('noteType').value;
+ const existing=notes.find(n=>n.id===editingId);
+ const item={id:editingId||('note-'+Date.now()+'-'+Math.random().toString(36).slice(2)),title:$('noteTitle').value.trim(),type,body,created:existing?existing.created:Date.now(),updated:Date.now()};
+ if(existing)notes=notes.map(n=>n.id===editingId?item:n);else notes.push(item);
+ closeEditor();persist();
+}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+$('addBtn').addEventListener('click',()=>openEditor(currentPage==='提升'?'学习提升':(['灵感','思考','随笔','收藏'].includes(currentPage)?currentPage:'灵感')));
+$('cancelBtn').addEventListener('click',closeEditor);
+$('saveBtn').addEventListener('click',save);
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeEditor()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor();if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&$('modal').classList.contains('open'))save()});
+document.addEventListener('click',e=>{
+ const edit=e.target.closest('[data-edit]');if(edit){const n=notes.find(x=>x.id===edit.dataset.edit);if(n)openEditor(n.type,n);return}
+ const del=e.target.closest('[data-delete]');if(del){const n=notes.find(x=>x.id===del.dataset.delete);if(n&&confirm('确定删除这条记录吗？')){notes=notes.filter(x=>x.id!==n.id);persist()}}
+});
+['homeSearch','homeFilter','growthSearch','growthFilter','savedSearch','categorySearch'].forEach(id=>$(id).addEventListener('input',render));
+$('exportBtn').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify({app:'柔的空间',version:3,exportedAt:new Date().toISOString(),notes},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='柔的空间-备份.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('备份文件已导出，请妥善保存');
+});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.notes;
+ if(!Array.isArray(incoming)||!incoming.every(n=>n&&typeof n.body==='string'&&validTypes.includes(n.type)))throw Error('bad file');
+ if(!confirm(`备份中有 ${incoming.length} 条记录。将与当前记录合并，是否继续？`))return;
+ const ids=new Set(notes.map(n=>n.id));incoming.forEach(n=>{if(!ids.has(n.id))notes.push({...n,id:n.id||'import-'+Math.random(),created:Number(n.created)||Date.now()})});
+ persist();toast('备份导入完成');
+ }catch(err){toast('无法读取此备份文件')}finally{e.target.value=''}
+});
+$('today').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+load();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body></html>

@@ -1,0 +1,18 @@
+{
+  "name": "柔的空间",
+  "short_name": "柔的空间",
+  "description": "记录灵感、思考、随笔与成长的私人空间",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f1",
+  "theme_color": "#edf2e9",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
